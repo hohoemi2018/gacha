@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="ごほうびガチャ">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <meta name="description" content="脳バランスができたらガチャを回せる、ごほうびアプリ（発達支援ほほえみ）">
 <title>ごほうびガチャ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,6 +41,10 @@ h1{font-size:clamp(32px,5.5vw,48px);color:var(--blue);letter-spacing:-.01em;line
 .lead{margin:6px 0 0;font-weight:700}
 .note{margin:4px 0 0;font-size:13px;color:var(--sub)}
 .kids{display:flex;flex-wrap:wrap;gap:8px}
+.top-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.help{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px 4px 6px;border-radius:999px;background:var(--panel);color:var(--blue);border:2px solid var(--blue);font-weight:700;font-size:15px;text-decoration:none}
+.help b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--bg);font-size:15px}
+@media(max-width:600px){.top-r{width:100%;flex-direction:row-reverse;justify-content:space-between;align-items:center}}
 .kid{min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--blue);background:var(--panel);font-weight:700}
 .kid.on{background:var(--blue);color:var(--bg)}
 .tabs{display:flex;gap:6px;padding:0 max(4vw,16px);background:var(--sun);overflow-x:auto;position:sticky;top:0;z-index:5}
@@ -258,6 +265,7 @@ body.locked>*:not(#lock):not(script){display:none!important}
     <button class="btn" data-act="code">はじめる</button>
     <p class="hint" id="codeHint" aria-live="polite"></p>
     <p class="sub">コードがわからないときは、ご購入時のメール・LINEをご確認ください。</p>
+    <p class="sub"><a href="https://hohoemi2018.github.io/gacha/manual/" target="_blank" rel="noopener">つかいかたガイドを見る</a></p>
     <p class="sub">発達支援ほほえみ　<a href="https://www.hohoemi-care.com/">www.hohoemi-care.com</a></p>
   </div>
 </div>
@@ -267,7 +275,10 @@ body.locked>*:not(#lock):not(script){display:none!important}
     <p class="lead"><ruby>脳<rt>のう</rt></ruby>バランスが できたら、ガチャを まわせるよ</p>
     <p class="note" id="sampleNote" hidden>「はるとくん」は サンプルです。おとなメニューで けせます。</p>
   </div>
-  <div class="kids" id="kids" aria-label="こどもを えらぶ"></div>
+  <div class="top-r">
+    <a class="help" href="https://hohoemi2018.github.io/gacha/manual/" target="_blank" rel="noopener"><b>?</b>つかいかた</a>
+    <div class="kids" id="kids" aria-label="こどもを えらぶ"></div>
+  </div>
 </header>
 <nav class="tabs" aria-label="ページ">
   <button data-tab="gacha" class="on">ガチャ</button>

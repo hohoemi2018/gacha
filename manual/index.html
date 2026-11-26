@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ごほうびガチャ つかいかた</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and calm: a guide that a tired parent can follow at a glance
+   IDEA the picture step cards (手順カード) used for visual support: one action, one picture, one big number
+   PICTURE real app screens with numbered pins; children's page as a strip of big step cards
+   COLOUR warm white ground, sun yellow bands, hohoemi blue, orange pins, green for "OK"
+   TYPE Zen Maru Gothic 900 headings + Zen Maru Gothic 500 text
+   LAYOUT phone: picture then numbered words; wide: picture left, words right; kids cards in a row */
+:root{color-scheme:light;--bg:#FFFDF6;--ink:#1E2A3E;--sub:#5A6478;--panel:#FFFFFF;--line:#EDE5D3;--sun:#FFE07A;--soft:#FFF4D8;--blue:#2B5FA8;--orange:#C2661B;--green:#2E8B6A;--kid:#E3F3EC}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14171D;--ink:#F3F0E8;--sub:#AEB4C0;--panel:#1E232C;--line:#353C49;--sun:#2C2716;--soft:#262217;--blue:#86AEEA;--orange:#F0A060;--green:#5CC79F;--kid:#17302A}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14171D;--ink:#F3F0E8;--sub:#AEB4C0;--panel:#1E232C;--line:#353C49;--sun:#2C2716;--soft:#262217;--blue:#86AEEA;--orange:#F0A060;--green:#5CC79F;--kid:#17302A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.25;margin:0}
+p{margin:0}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{background:var(--sun);padding:28px 0 32px}
+.brand{font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(34px,7vw,52px);color:var(--blue);margin-top:4px;line-height:1.1}
+.hero h1 span{display:block;font-size:.55em;color:var(--ink);margin-top:6px}
+.hero .lead{margin-top:10px;font-weight:700;font-size:18px}
+.flow{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow li{word-break:keep-all;overflow-wrap:anywhere;position:relative;background:var(--panel);border-radius:20px;padding:14px 10px 12px;text-align:center;font-weight:900;font-size:15px;line-height:1.35}
+.flow li svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;font-size:15px;line-height:26px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:0;height:0;border:7px solid transparent;border-left:8px solid var(--orange);transform:translateY(-50%);z-index:1}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 22px;border-radius:999px;border:0;background:var(--blue);color:var(--bg);font:inherit;font-weight:900;text-decoration:none;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+.toc{background:var(--sun);padding:0 0 16px}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.toc a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:var(--bg);font-size:12px}
+.toc a.k{background:var(--green);color:#fff}
+section{padding:36px 0}
+.sec+.sec{border-top:2px dashed var(--line)}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.sn{flex:none;width:56px;height:56px;border-radius:18px;background:var(--blue);color:var(--bg);display:grid;place-items:center;font-size:30px;font-weight:900}
+.sec-h h2{font-size:clamp(26px,4.5vw,34px)}
+.sec-h p{color:var(--sub);font-weight:700}
+.step{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px 32px;align-items:start;margin-top:26px}
+.step:first-of-type{margin-top:0}
+.step.wide{grid-template-columns:minmax(0,1fr)}
+.step.wide .homes{margin-top:4px}
+.step h3{font-size:21px;display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.sb{flex:none;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--orange)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pts li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
+.pts i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;display:grid;place-items:center;font-size:16px;margin-top:1px}
+.note{margin-top:14px;padding:12px 16px;border-radius:16px;background:var(--soft);font-size:15px}
+.note b{color:var(--orange)}
+.good{background:var(--kid)}
+.good b{color:var(--green)}
+.shot{position:relative;margin:0;padding:10px;border-radius:22px;background:#E9E3D6;justify-self:center;width:100%}
+.shot img{border-radius:14px;width:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:#C2661B;color:#fff;border:3px solid #fff;font-weight:900;font-size:16px;line-height:1;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ring{position:absolute;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;border:5px solid #C2661B;box-shadow:0 0 0 4px rgba(255,255,255,.85),inset 0 0 0 3px rgba(255,255,255,.85)}
+.shot .tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px}
+/* kids */
+.kids{background:var(--kid)}
+.kh{font-size:clamp(28px,5vw,38px);color:var(--green);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.kh small{font-size:18px;color:var(--ink)}
+.kcards{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:14px;align-items:start}
+.kcards li{background:var(--panel);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:12px;position:relative}
+.kn{position:absolute;left:-6px;top:-8px;z-index:2;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-size:26px;font-weight:900;display:grid;place-items:center;border:4px solid var(--kid)}
+.kcards .shot{padding:8px;border-radius:18px}
+.kcards p{font-size:20px;font-weight:900;line-height:1.4;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.kcards li:last-child{background:#FFF8E1}
+.knote{margin-top:16px;font-weight:700;font-size:17px;text-align:center}
+/* intro */
+.can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.can div{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;font-weight:700;line-height:1.5}
+.can svg{width:52px;height:52px}
+/* home screen */
+.homes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.home{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:14px}
+.home h4{margin:0 0 8px;font-size:17px;font-weight:900}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.phones figure{margin:0;text-align:center;font-size:13px;font-weight:700;line-height:1.4}
+.phones svg{width:100%;height:auto;display:block;margin-bottom:4px}
+/* data */
+.data-pic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:22px}
+.data-pic svg{width:100%;max-width:280px;height:auto;margin:0 auto;display:block}
+.data-pic ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.data-pic li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;font-weight:700;line-height:1.5}
+.data-pic li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
+.ok{background:#2E8B6A}.ng{background:#C2412D}
+/* q&a */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.q{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:16px}
+.q h3{font-size:17px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;margin-bottom:8px;line-height:1.45}
+.q h3::before{content:"Q";width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--bg);display:grid;place-items:center;font-size:15px}
+.q p{font-size:15px;padding-left:38px}
+.foot{background:var(--sun);padding:28px 0;text-align:center;font-weight:700}
+.foot p+p{margin-top:6px;font-size:14px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}.shot{max-width:400px}.can,.qa,.homes{grid-template-columns:minmax(0,1fr)}.data-pic{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.kcards p{font-size:17px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li:nth-child(2)::after{display:none}.flow li{font-size:14px}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:13px}.cta,.toc{display:none}.hero,.kids,.foot{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{padding:18px 0}.step,.kcards li,.q,.home,.data-pic,.sec-h{break-inside:avoid}.sec{break-before:page}.shot{max-width:300px}.kcards{grid-template-columns:repeat(5,minmax(0,1fr))}.kcards p{font-size:14px}.step{grid-template-columns:300px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">発達支援ほほえみ</p>
+    <h1>ごほうびガチャ<span>つかいかたガイド</span></h1>
+    <p class="lead">がんばったら ガチャ！ ごほうびは いっしょに きめよう。</p>
+    <ol class="flow" aria-label="アプリの ながれ">
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="12" r="7" fill="#2B5FA8"/><path d="M32 20v18" stroke="#2B5FA8" stroke-width="6" stroke-linecap="round"/><path d="M32 26 20 36M32 26l12-9" stroke="#2B5FA8" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M32 38 24 56M32 38l11 6-3 12" stroke="#2B5FA8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>脳バランスを する</li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#2E8B6A"/><path d="M21 33l8 8 15-17" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>「できた！」を おす</li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="17" fill="#DCEAFB" stroke="#9DB8DE" stroke-width="2"/><circle cx="26" cy="26" r="5" fill="#EE7FA0"/><circle cx="37" cy="27" r="5" fill="#F6C945"/><circle cx="32" cy="17" r="5" fill="#4C8FE0"/><rect x="15" y="36" width="34" height="24" rx="6" fill="#2B5FA8"/><rect x="18" y="34" width="28" height="5" rx="2.5" fill="#D4782A"/><circle cx="32" cy="47" r="6" fill="#F4F1EA"/><rect x="27" y="45.5" width="10" height="3" rx="1.5" fill="#D4782A"/></svg>ガチャを まわす</li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 40A20 20 0 0 0 52 40Z" fill="#fff" stroke="#C9C2B4" stroke-width="2"/><path d="M14 30A20 20 0 0 1 50 22Z" fill="#EE7FA0" transform="rotate(-18 32 26)"/><path d="M32 6l3.5 7 7.5 1-5.5 5 1.5 7.5L32 23l-7 3.5L26.5 19 21 14l7.5-1Z" fill="#E8B520"/></svg>ごほうび！</li>
+    </ol>
+    <div class="cta"><a class="btn" href="../">アプリを ひらく</a><button class="btn ghost" id="printBtn" type="button">このガイドを 印刷する</button></div>
+  </div>
+</header>
+<nav class="toc" aria-label="もくじ">
+  <div class="wrap"><ul>
+    <li><a class="k" href="#kids">こどもの ページ</a></li>
+    <li><a href="#s1"><b>1</b>はじめての準備</a></li>
+    <li><a href="#s2"><b>2</b>ごほうびを決める</a></li>
+    <li><a href="#s3"><b>3</b>まいにちの流れ</a></li>
+    <li><a href="#s4"><b>4</b>きろくとレポート</a></li>
+    <li><a href="#s5"><b>5</b>おとなメニュー</a></li>
+    <li><a href="#s6"><b>6</b>データのこと</a></li>
+    <li><a href="#qa"><b>?</b>こまったとき</a></li>
+  </ul></div>
+</nav>
+
+<section class="kids" id="kids">
+  <div class="wrap">
+    <h2 class="kh">こどもの ページ <small>ガチャの まわしかた</small></h2>
+    <ol class="kcards">
+      <li><span class="kn">1</span><figure class="shot" style="max-width:366px"><img src="img/k1.jpg" width="346" height="318" alt="やった うごきの ボタン"><span class="ring" style="left:50.0%;top:14.2%"></span></figure><p>やった うごきを<br>タップ</p></li>
+      <li><span class="kn">2</span><figure class="shot" style="max-width:378px"><img src="img/k2.jpg" width="358" height="100" alt="できた ボタン"><span class="ring" style="left:50.0%;top:50.0%"></span></figure><p>「できた！」を<br>おす</p></li>
+      <li><span class="kn">3</span><figure class="shot" style="max-width:378px"><img src="img/gacha.jpg" width="358" height="611" alt="ガチャを まわす ボタン"><span class="ring" style="left:5.6%;top:85.3%"></span></figure><p>「ガチャを まわす」を<br>おす</p></li>
+      <li><span class="kn">4</span><figure class="shot" style="max-width:378px"><img src="img/capclosed.jpg" width="358" height="362" alt="カプセル"><span class="ring" style="left:50.0%;top:47.2%"></span></figure><p>カプセルを<br>タップして あける</p></li>
+      <li><span class="kn">5</span><figure class="shot" style="max-width:378px"><img src="img/capopen.jpg" width="358" height="496" alt="でてきた ごほうび"></figure><p>おとなの 人に<br>みせてね</p></li>
+    </ol>
+    <p class="knote">「できた！」が おせないときは、きょうは ここまで。また あした やろうね。</p>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-h"><span class="sn" style="background:var(--orange)">★</span><div><h2>おとなの方へ</h2><p>このアプリで できること</p></div></div>
+    <div class="can">
+      <div><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#E1F3EC"/><path d="M15 27l7 7 15-16" stroke="#2E8B6A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>脳バランスが できたら、ガチャが 回せます</span></div>
+      <div><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#FFF4D8"/><circle cx="18" cy="22" r="6" fill="#2B5FA8"/><circle cx="34" cy="20" r="8" fill="#C2661B"/><path d="M8 40c2-7 6-10 10-10s8 3 10 10M22 42c2-8 7-12 12-12s10 4 12 12" stroke="#1E2A3E" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>ごほうびは 子どもと大人が いっしょに決めます</span></div>
+      <div><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#E3ECF8"/><rect x="15" y="10" width="22" height="30" rx="3" fill="#fff" stroke="#2B5FA8" stroke-width="2.5"/><path d="M19 18h14M19 24h14M19 30h9" stroke="#2B5FA8" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="38" r="8" fill="#C2661B"/><path d="M33 38l2 2 4-4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span>1か月の がんばりを コメント付きの PDFに できます</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s1">
+  <div class="wrap">
+    <div class="sec-h"><span class="sn">1</span><div><h2>はじめての準備</h2><p>さいしょの 1回だけ</p></div></div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/lock.jpg" width="358" height="557" alt="購入者コードの画面"><span class="pin" style="left:6.7%;top:57.9%">1</span><span class="pin" style="left:6.7%;top:70.1%">2</span></figure>
+      <div><h3><span class="sb">1-1</span>購入者コードを入れる</h3>
+        <ol class="pts"><li><i>1</i><span>ご購入時にお知らせした「購入者コード」を入れます</span></li><li><i>2</i><span>「はじめる」を押します</span></li></ol>
+        <p class="note">大文字・小文字、全角・半角、ハイフンのあり・なし、どれでも大丈夫です。<b>入力は この端末で 1回だけ</b>です。</p>
+      </div>
+    </div>
+    <div class="step wide">
+      <div><h3><span class="sb">1-2</span>ホーム画面に追加する（おすすめ）</h3>
+        <ol class="pts"><li><i>1</i><span>アプリを開いたまま、ブラウザのメニューを開きます。iPhoneは共有ボタン（見つからないときは「…」の中）、Androidは右上の「︙」です</span></li><li><i>2</i><span>「ホーム画面に追加」を選びます</span></li><li><i>3</i><span>「追加」を押すと、ホーム画面にガチャのアイコンができます</span></li></ol>
+        <p class="note good"><b>アイコンから すぐ開ける</b>ので、子どもが「やった！」と言ったその場で使えます。</p>
+      </div>
+      <div class="home-pic">
+        <div class="homes">
+          <div class="home"><h4>iPhone・iPad（Safari）</h4>
+            <div class="phones">
+              <figure><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="2" y="2" width="86" height="156" rx="14" fill="#fff" stroke="#1E2A3E" stroke-width="3"/><rect x="12" y="20" width="66" height="8" rx="4" fill="#E9E1CF"/><rect x="12" y="34" width="50" height="8" rx="4" fill="#E9E1CF"/><rect x="12" y="48" width="58" height="40" rx="6" fill="#FFE07A"/><rect x="8" y="132" width="74" height="18" rx="9" fill="#F1ECE0"/><rect x="40" y="135" width="10" height="11" rx="2" fill="none" stroke="#2B5FA8" stroke-width="2"/><path d="M45 131v9M42 134l3-3 3 3" stroke="#2B5FA8" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="45" cy="140" r="13" fill="none" stroke="#C2661B" stroke-width="3.5"/></svg>① 共有ボタン（□に↑）</figure>
+              <figure><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="2" y="2" width="86" height="156" rx="14" fill="#fff" stroke="#1E2A3E" stroke-width="3"/><rect x="6" y="64" width="78" height="88" rx="10" fill="#F1ECE0"/><rect x="12" y="72" width="66" height="18" rx="5" fill="#fff"/><rect x="12" y="96" width="66" height="20" rx="5" fill="#fff" stroke="#C2661B" stroke-width="3"/><rect x="62" y="100" width="12" height="12" rx="3" fill="none" stroke="#1E2A3E" stroke-width="1.6"/><path d="M68 103v6M65 106h6" stroke="#1E2A3E" stroke-width="1.6"/><text x="16" y="110" font-size="7.5" font-weight="700" fill="#1E2A3E">ホーム画面に追加</text><rect x="12" y="122" width="66" height="18" rx="5" fill="#fff"/></svg>② 「ホーム画面に追加」</figure>
+              <figure><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="2" y="2" width="86" height="156" rx="14" fill="#DCEAFB" stroke="#1E2A3E" stroke-width="3"/><g fill="#fff" opacity=".8"><rect x="12" y="22" width="18" height="18" rx="5"/><rect x="36" y="22" width="18" height="18" rx="5"/><rect x="60" y="22" width="18" height="18" rx="5"/><rect x="12" y="52" width="18" height="18" rx="5"/><rect x="36" y="52" width="18" height="18" rx="5"/></g><image href="img/icon.png" x="58" y="50" width="22" height="22"/><circle cx="69" cy="61" r="15" fill="none" stroke="#C2661B" stroke-width="3"/><text x="45" y="92" font-size="7" font-weight="700" text-anchor="middle" fill="#1E2A3E">ごほうびガチャ</text></svg>③ アイコンが できます</figure>
+            </div>
+          </div>
+          <div class="home"><h4>Android（Chrome）</h4>
+            <div class="phones">
+              <figure><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="2" y="2" width="86" height="156" rx="14" fill="#fff" stroke="#1E2A3E" stroke-width="3"/><rect x="8" y="12" width="62" height="14" rx="7" fill="#F1ECE0"/><g fill="#1E2A3E"><circle cx="79" cy="14" r="1.8"/><circle cx="79" cy="19" r="1.8"/><circle cx="79" cy="24" r="1.8"/></g><circle cx="79" cy="19" r="9" fill="none" stroke="#C2661B" stroke-width="3"/><rect x="12" y="38" width="66" height="8" rx="4" fill="#E9E1CF"/><rect x="12" y="54" width="58" height="40" rx="6" fill="#FFE07A"/></svg>① 右上の「︙」</figure>
+              <figure><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="2" y="2" width="86" height="156" rx="14" fill="#fff" stroke="#1E2A3E" stroke-width="3"/><rect x="30" y="12" width="54" height="96" rx="6" fill="#F1ECE0"/><rect x="34" y="18" width="46" height="14" rx="4" fill="#fff"/><rect x="34" y="38" width="46" height="18" rx="4" fill="#fff" stroke="#C2661B" stroke-width="3"/><text x="57" y="50" font-size="6.2" font-weight="700" text-anchor="middle" fill="#1E2A3E">ホーム画面に追加</text><rect x="34" y="62" width="46" height="14" rx="4" fill="#fff"/><rect x="34" y="82" width="46" height="14" rx="4" fill="#fff"/></svg>② 「ホーム画面に追加」</figure>
+              <figure><svg viewBox="0 0 90 160" aria-hidden="true"><rect x="2" y="2" width="86" height="156" rx="14" fill="#E1F3EC" stroke="#1E2A3E" stroke-width="3"/><g fill="#fff" opacity=".8"><rect x="12" y="22" width="18" height="18" rx="9"/><rect x="36" y="22" width="18" height="18" rx="9"/><rect x="60" y="22" width="18" height="18" rx="9"/><rect x="12" y="52" width="18" height="18" rx="9"/><rect x="36" y="52" width="18" height="18" rx="9"/></g><image href="img/icon.png" x="58" y="50" width="22" height="22"/><circle cx="69" cy="61" r="15" fill="none" stroke="#C2661B" stroke-width="3"/><text x="45" y="92" font-size="7" font-weight="700" text-anchor="middle" fill="#1E2A3E">ごほうびガチャ</text></svg>③ アイコンが できます</figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/gate.jpg" width="358" height="318" alt="おとなメニューを開く足し算"><span class="pin" style="left:36.6%;top:75.7%">1</span></figure>
+      <div><h3><span class="sb">1-3</span>おとなメニューを開く</h3>
+        <ol class="pts"><li><i>1</i><span>上の「おとなメニュー」を押して、足し算の答えを入れて「ひらく」を押します</span></li></ol>
+        <p class="note">子どもが設定を変えてしまわないための しかけです。使い終わったら「ロックする」で閉じられます。</p>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/akids.jpg" width="358" height="262" alt="こどもの名前の設定"><span class="pin" style="left:5.0%;top:30.5%">1</span><span class="pin" style="left:93.9%;top:47.7%">2</span></figure>
+      <div><h3><span class="sb">1-4</span>子どもの名前を入れる</h3>
+        <ol class="pts"><li><i>1</i><span>名前の欄を書きかえると、名前が変わります</span></li><li><i>2</i><span>きょうだいや、施設で何人かの子どもに使うときは、名前を入れて「追加」。ごほうびと記録は子どもごとに分かれます</span></li></ol>
+        <p class="note">はじめに入っている「はるとくん」は<b>サンプル</b>です。おとなメニューの「データ」にある「サンプルを消して始める」で消せます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s2">
+  <div class="wrap">
+    <div class="sec-h"><span class="sn">2</span><div><h2>ごほうびを いっしょに決める</h2><p>「いっしょにきめる」タブ</p></div></div>
+    <div class="step">
+      <figure class="shot" style="max-width:370px"><img src="img/rwform.jpg" width="350" height="378" alt="ごほうびを書く欄"><span class="pin" style="left:4.0%;top:50.3%">1</span><span class="pin" style="left:4.0%;top:75.1%">2</span></figure>
+      <div><h3><span class="sb">2-1</span>ごほうびを書く</h3>
+        <ol class="pts"><li><i>1</i><span>ごほうびを書いて「ついか」を押します</span></li><li><i>2</i><span>先に「レアど」を選びます。ふつう・レア・スーパーレアの3つです</span></li></ol>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:370px"><img src="img/rwideas.jpg" width="350" height="420" alt="ごほうびのアイデア"><span class="pin" style="left:49%;top:33%">3</span></figure>
+      <div><h3><span class="sb">2-2</span>アイデアから選ぶこともできます</h3>
+        <ol class="pts"><li><i>3</i><span>アイデアをタップすると、そのままリストに入ります</span></li></ol>
+        <p class="note good"><b>ヒント</b>　モノだけでなく「先生と5分あそぶ」「えほんを読んでもらう」など、<b>いっしょに過ごす時間</b>のごほうびもおすすめです。すぐに渡せるもの・本当に渡せるものを入れましょう。</p>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:370px"><img src="img/rwwait.jpg" width="350" height="305" alt="OKボタン"><span class="pin" style="left:42.0%;top:70.4%">4</span><span class="pin" style="left:37.9%;top:78.3%">5</span><span class="pin" style="left:64.9%;top:78.3%">6</span></figure>
+      <div><h3><span class="sb">2-3</span>ふたりで「OK」を押す</h3>
+        <ol class="pts"><li><i>4</i><span>入れたばかりのごほうびは「そうだん中」です</span></li><li><i>5</i><span>子どもが「こども OK」を押します</span></li><li><i>6</i><span>大人が「おとな OK」を押します</span></li></ol>
+        <p class="note"><b>ふたりとも OK</b> したごほうびだけが、ガチャに入ります。話し合うこと自体が、たのしい時間になります。</p>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:370px"><img src="img/rwmix.jpg" width="350" height="329" alt="ガチャのなかみ"><span class="pin" style="left:4.0%;top:20.6%">7</span><span class="pin" style="left:61.6%;top:64.8%">8</span></figure>
+      <div><h3><span class="sb">2-4</span>ガチャの中身を見る</h3>
+        <ol class="pts"><li><i>7</i><span>ガチャに入っているごほうびの数と、レアどごとの出やすさが色の帯でわかります</span></li><li><i>8</i><span>ごほうびごとの「でる かくりつ」も表示されます</span></li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="wrap">
+    <div class="sec-h"><span class="sn">3</span><div><h2>まいにちの流れ</h2><p>「ガチャ」タブ</p></div></div>
+    <div class="step">
+      <figure class="shot" style="max-width:366px"><img src="img/today.jpg" width="346" height="570" alt="きょうの脳バランス"><span class="pin" style="left:4.6%;top:17.6%">1</span><span class="pin" style="left:3.5%;top:76.5%">2</span><span class="pin" style="left:3.5%;top:93.5%">3</span></figure>
+      <div><h3><span class="sb">3-1</span>脳バランスをしたら「できた！」</h3>
+        <ol class="pts"><li><i>1</i><span>やった動きをタップします（いくつでも）</span></li><li><i>2</i><span>「できた！」を押すと、ガチャが回せるようになります</span></li><li><i>3</i><span>きょう何回「できた」か、★でわかります</span></li></ol>
+        <p class="note">1日に押せる回数は、はじめは<b>3回まで</b>です。おとなメニューで変えられます。</p>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/gacha.jpg" width="358" height="611" alt="ガチャの画面"><span class="pin" style="left:50.0%;top:74.4%">1</span><span class="pin" style="left:5.6%;top:85.3%">2</span></figure>
+      <div><h3><span class="sb">3-2</span>ガチャを回す</h3>
+        <ol class="pts"><li><i>1</i><span>いま何回回せるかが出ます</span></li><li><i>2</i><span>「ガチャを まわす」を押す（ガチャの絵をタップしてもOK）と、ハンドルが回ってカプセルが出てきます</span></li></ol>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/capopen.jpg" width="358" height="496" alt="ガチャの結果"><span class="pin" style="left:6.7%;top:70.3%">1</span><span class="pin" style="left:85.9%;top:86.3%">2</span></figure>
+      <div><h3><span class="sb">3-3</span>ごほうびを確かめる</h3>
+        <ol class="pts"><li><i>1</i><span>カプセルをタップすると、ごほうびが出ます</span></li><li><i>2</i><span>「とじる」で戻ります。まだ回せるときは「もう1かい まわす」も出ます</span></li></ol>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:366px"><img src="img/owed.jpg" width="346" height="174" alt="まだもらっていないごほうび"><span class="pin" style="left:95.4%;top:29.7%">1</span></figure>
+      <div><h3><span class="sb">3-4</span>ごほうびを渡したら「わたした」</h3>
+        <ol class="pts"><li><i>1</i><span>ごほうびを渡したら「わたした」を押します</span></li></ol>
+        <p class="note good"><b>約束を守ること</b>が、続ける力になります。まだ渡していないごほうびは、ここにずっと表示されるので、渡し忘れを防げます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="wrap">
+    <div class="sec-h"><span class="sn">4</span><div><h2>きろくと 1か月のレポート</h2><p>「きろく」タブ</p></div></div>
+    <div class="step">
+      <figure class="shot" style="max-width:390px"><img src="img/logcal.jpg" width="370" height="653" alt="きろくのカレンダー"><span class="pin" style="left:10%;top:5%">1</span><span class="pin" style="left:62.6%;top:81.3%">2</span><span class="pin" style="left:87.6%;top:47.8%">3</span></figure>
+      <div><h3><span class="sb">4-1</span>がんばりを見る</h3>
+        <ol class="pts"><li><i>1</i><span>「できた」の回数、ガチャの回数、まだ渡していないごほうびの数</span></li><li><i>2</i><span>「できた」日には★がつきます</span></li><li><i>3</i><span>‹ › で前の月・次の月に切りかえます</span></li></ol>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/loghist.jpg" width="358" height="420" alt="ガチャのきろく"><span class="pin" style="left:78.2%;top:22.6%">4</span><span class="pin" style="left:69.3%;top:71.6%">5</span></figure>
+      <div><h3><span class="sb">4-2</span>ガチャの記録</h3>
+        <ol class="pts"><li><i>4</i><span>「まだ」はまだ渡していないごほうび。押すと「わたした」になります</span></li><li><i>5</i><span>「わたした」は渡したごほうび。まちがえたときは、もう一度押すと戻ります</span></li></ol>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:366px"><img src="img/report.jpg" width="346" height="607" alt="がんばりレポート"><span class="pin" style="left:4.6%;top:10.2%">1</span><span class="pin" style="left:4.6%;top:46.8%">2</span><span class="pin" style="left:36.4%;top:85.6%">3</span><span class="pin" style="left:69.9%;top:85.6%">4</span></figure>
+      <div><h3><span class="sb">4-3</span>コメントを書いて PDFにする</h3>
+        <ol class="pts"><li><i>1</i><span>先生からのコメント（お名前は なくてもOK）</span></li><li><i>2</i><span>おうちの方からのコメント</span></li><li><i>3</i><span>「PDFで保存」で、1か月のレポートが保存できます</span></li><li><i>4</i><span>「印刷する」で、そのまま印刷できます</span></li></ol>
+        <p class="note">コメントは自動で保存されます。<b>空欄のまま印刷すると手書き用の線</b>が入るので、紙に書いてもらうこともできます。レポートは、カレンダーで選んでいる月の分です。</p>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:420px"><img src="img/reppdf.jpg" width="794" height="1123" alt="PDFのレポート"><span class="pin" style="left:8.7%;top:27.7%">1</span><span class="pin" style="left:8.7%;top:51.5%">2</span><span class="pin" style="left:6.7%;top:70.6%">3</span></figure>
+      <div><h3><span class="sb">4-4</span>レポートの中身（A4）</h3>
+        <ol class="pts"><li><i>1</i><span>★のカレンダーと、やった動きの回数</span></li><li><i>2</i><span>その月のガチャの結果と「わたした」</span></li><li><i>3</i><span>先生とおうちの方からのメッセージ</span></li></ol>
+        <p class="note good">支援の振り返りや、保護者との面談・連絡帳にも使えます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s5">
+  <div class="wrap">
+    <div class="sec-h"><span class="sn">5</span><div><h2>おとなメニューの設定</h2><p>子どもに合わせて調整できます</p></div></div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/arules.jpg" width="358" height="423" alt="ルールの設定"><span class="pin" style="left:77.1%;top:14.7%">1</span><span class="pin" style="left:34.4%;top:37.0%">2</span><span class="pin" style="left:22.5%;top:65.4%">3</span></figure>
+      <div><h3><span class="sb">5-1</span>ルール</h3>
+        <ol class="pts"><li><i>1</i><span>ガチャ1回に必要な「できた」の回数（1〜5回）</span></li><li><i>2</i><span>1日に「できた」を押せる回数（連打を防ぎます）</span></li><li><i>3</i><span>特別ながんばりのとき、★を手で1つ増やせます</span></li></ol>
+        <p class="note">はじめは<b>1回でガチャ</b>がおすすめ。慣れてきたら少しずつ増やしましょう。</p>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/aweights.jpg" width="358" height="312" alt="出やすさの設定"><span class="pin" style="left:73.5%;top:35.5%">4</span></figure>
+      <div><h3><span class="sb">5-2</span>出やすさ</h3>
+        <ol class="pts"><li><i>4</i><span>ふつう・レア・スーパーレアの出やすさを数字で決めます。数字が大きいほど出やすくなり、右に確率が出ます</span></li></ol>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/amoves.jpg" width="358" height="354" alt="動きのメニュー"><span class="pin" style="left:83.8%;top:16.9%">5</span><span class="pin" style="left:93.9%;top:82.5%">6</span></figure>
+      <div><h3><span class="sb">5-3</span>脳バランスのメニュー</h3>
+        <ol class="pts"><li><i>5</i><span>「×」で動きを消します（画面の下に出る「もとにもどす」で戻せます）</span></li><li><i>6</i><span>動きの名前を書いて「追加」</span></li></ol>
+        <p class="note">ほかに「音」のオン・オフもあります。音が苦手な子どもには、オフにしてください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s6">
+  <div class="wrap">
+    <div class="sec-h"><span class="sn" style="background:#C2412D">6</span><div><h2>データのこと（たいせつ）</h2><p>記録を なくさないために</p></div></div>
+    <div class="data-pic">
+      <svg viewBox="0 0 280 170" aria-hidden="true"><rect x="20" y="14" width="88" height="148" rx="16" fill="#fff" stroke="#1E2A3E" stroke-width="4"/><rect x="34" y="40" width="60" height="44" rx="8" fill="#FFE07A"/><path d="M48 62h32M48 72h22" stroke="#1E2A3E" stroke-width="4" stroke-linecap="round"/><text x="64" y="106" text-anchor="middle" font-size="13" font-weight="900" fill="#2E8B6A">きろくは</text><text x="64" y="124" text-anchor="middle" font-size="13" font-weight="900" fill="#2E8B6A">ここだけ</text><path d="M196 70a24 24 0 0 1 46 8 18 18 0 0 1-4 36h-60a20 20 0 0 1 2-40 26 26 0 0 1 16-4" fill="#EEF1F6" stroke="#9AA3B2" stroke-width="3"/><path d="M124 92h44" stroke="#9AA3B2" stroke-width="4" stroke-dasharray="6 6"/><circle cx="146" cy="92" r="16" fill="#C2412D"/><path d="M139 85l14 14M153 85l-14 14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="212" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#5A6478">インターネット</text></svg>
+      <ul>
+        <li><span class="ok">○</span><p>記録は、使っている端末のブラウザの中だけに保存されます。発達支援ほほえみにも見えません</p></li>
+        <li><span class="ng">×</span><p>ほかの端末やほかのブラウザとは共有されません（スマホとパソコン、SafariとChromeは別々です）</p></li>
+        <li><span class="ng">×</span><p>ブラウザの履歴・データを消すと記録も消えます。シークレットモードでは残りません</p></li>
+        <li><span class="ng">!</span><p>iPhone・iPadのSafariは、しばらく開かないと記録が消えることがあります。<b>週に1回は開く</b>ようにしてください</p></li>
+      </ul>
+    </div>
+    <div class="step">
+      <figure class="shot" style="max-width:378px"><img src="img/adata.jpg" width="358" height="534" alt="データの設定"><span class="pin" style="left:59.8%;top:28.8%">1</span><span class="pin" style="left:93.9%;top:39.6%">2</span><span class="pin" style="left:34.1%;top:61.5%">3</span><span class="pin" style="left:65.4%;top:72.0%">4</span></figure>
+      <div><h3><span class="sb">6-1</span>月に1回、バックアップ</h3>
+        <ol class="pts"><li><i>1</i><span>おとなメニューの「バックアップをコピー」を押して、メモアプリやLINEの自分用トークなどに貼りつけて保存します</span></li><li><i>2</i><span>端末を替えたときや記録が消えたときは、保存した文字をここに貼りつけて…</span></li><li><i>3</i><span>「読み込む」を押すと、記録が戻ります</span></li><li><i>4</i><span>「サンプルを消して始める」で、サンプルの「はるとくん」を消せます</span></li></ol>
+        <p class="note">「すべてリセット」は、すべての記録が消えて<b>元に戻せません</b>。押す前にバックアップをとってください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="qa">
+  <div class="wrap">
+    <div class="sec-h"><span class="sn">?</span><div><h2>こまったとき</h2><p>よくある質問</p></div></div>
+    <div class="qa">
+      <div class="q"><h3>購入者コードが通りません</h3><p>ご購入時のメール・LINEに書いてあるコードを、もう一度確かめてください。それでも入れないときは、発達支援ほほえみへお問い合わせください。</p></div>
+      <div class="q"><h3>「ガチャを まわす」が押せません</h3><p>①「できた」がまだ足りない、②ガチャに入っているごほうびがない（ふたりとも OK を押していない）のどちらかです。画面の下に理由が出ます。</p></div>
+      <div class="q"><h3>「できた！」が押せません</h3><p>やった動きを選んでいないか、きょう押せる回数に達しています。回数はおとなメニューの「ルール」で変えられます。</p></div>
+      <div class="q"><h3>記録が消えてしまいました</h3><p>別のブラウザで開いていないか確かめてください。バックアップがあれば、おとなメニューの「読み込む」で戻せます。</p></div>
+      <div class="q"><h3>PDFが保存できません</h3><p>PDFを作るときにインターネットを使います。つながっているか確かめてください。iPhoneでは、保存したPDFはふつう「ファイル」アプリの「ダウンロード」に入ります。</p></div>
+      <div class="q"><h3>前の月のレポートを作りたい</h3><p>「きろく」タブのカレンダーで ‹ を押して月を選ぶと、レポートもその月に変わります。</p></div>
+      <div class="q"><h3>子どもが勝手に設定を変えないか心配です</h3><p>おとなメニューは足し算に答えないと開けません。使い終わったら「ロックする」を押してください。</p></div>
+      <div class="q"><h3>音が気になります</h3><p>おとなメニューの「音」で、ガチャの音をオフにできます。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="btn" href="../">アプリを ひらく</a>
+    <p style="margin-top:14px">発達支援ほほえみ　ごほうびガチャ</p>
+    <p><a href="https://www.hohoemi-care.com/">www.hohoemi-care.com</a></p>
+  </div>
+</footer>
+<script>
+{
+const b=document.getElementById('printBtn');
+if(b)b.addEventListener('click',()=>{try{window.print();}catch(e){}});
+}
+</script>
+</body>
+</html>
